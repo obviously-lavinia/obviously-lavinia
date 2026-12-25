@@ -212,3 +212,6 @@ img { display: block; width: 100%; height: auto; }
   .about-copy .about-break,
   .about-copy .about-contact { margin-top: 2.4em; }
 }
+main img, main video {
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12);
+}
