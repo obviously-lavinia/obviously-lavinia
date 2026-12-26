@@ -14,3 +14,11 @@ function createLabCanvas() {
 
   return canvas;
 }
+
+document.addEventListener("click", (event) => {
+  document.querySelectorAll(".lab-info[open]").forEach((info) => {
+    if (!info.contains(event.target)) {
+      info.open = false;
+    }
+  });
+});
