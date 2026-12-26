@@ -285,3 +285,168 @@ main img, main video {
     width: calc(100% - var(--gutter) * 2);
   }
 }
+
+.tree,
+.tree-children {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tree {
+  display: grid;
+  gap: 25px;
+}
+
+.tree-category {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 18px;
+}
+
+.tree-children {
+  margin: 10px 0 0 9px;
+}
+
+.tree-children li {
+  position: relative;
+  padding: 0 0 16px 25px;
+  font-size: 17px;
+}
+
+.tree-children li:last-child {
+  padding-bottom: 0;
+}
+
+.tree-children li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #c9c4bd;
+}
+
+.tree-children li:last-child::before {
+  bottom: auto;
+  height: 12px;
+}
+
+.tree-children li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 16px;
+  height: 1px;
+  background: #c9c4bd;
+}
+
+.tree-subtitle {
+  display: block;
+  font-size: 13px;
+  color: #68635d;
+  margin-top: 3px;
+}
+
+.tree a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(0, 0, 0, 0.25);
+  text-underline-offset: 4px;
+}
+
+.tree a:hover {
+  text-decoration-color: currentColor;
+}
+
+.tree-category {
+  position: relative;
+}
+
+.tree-category::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #222;
+}
+.tree a[href^="/projects/"] {
+  font-weight: bold;
+}
+
+
+/* Tree navigation */
+
+.site-header {
+  position: relative;
+  z-index: 10;
+}
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 1px;
+  background: currentColor;
+  transition: transform .18s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.site-nav {
+  display: none;
+  position: absolute;
+  inset: 100% var(--gutter) auto auto;
+  width: min(390px, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  padding: 28px 28px 28px 42px;
+  background: #f7f4ef;
+  border: none;
+  box-shadow: 0 3px 20px rgba(0, 0, 0, .12);
+  font-size: var(--body-size);
+}
+
+.site-nav.is-open {
+  display: block;
+}
+
+.site-nav .tree {
+  gap: 20px;
+}
+
+.site-nav .socials {
+  margin: 24px 0 0;
+  justify-content: flex-start;
+}
+
+.site-nav a[aria-current="page"] {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}

@@ -17,3 +17,15 @@ document.addEventListener('keydown', (event) => {
 navigation?.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenu(false);
 });
+
+
+document.addEventListener('click', (event) => {
+  if (
+    menu && navigation &&
+    menu.getAttribute('aria-expanded') === 'true' &&
+    !menu.contains(event.target) &&
+    !navigation.contains(event.target)
+  ) {
+    setMenu(false);
+  }
+});
