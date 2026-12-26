@@ -83,8 +83,8 @@ body.homepage {
 
 .tree-subtitle {
   display: block;
-  font-size: 12px;
-  color: #77716a;
+  font-size: 13px;
+  color: #68635d;
   margin-top: 3px;
 }
 
@@ -114,4 +114,38 @@ body.homepage {
   height: 5px;
   border-radius: 50%;
   background: #222;
+}
+.tree a[href^="/projects/"] {
+  font-weight: bold;
+}
+.tree-container h1 {
+  position: relative;
+}
+
+.tree-container h1::before {
+  content: "";
+  position: absolute;
+  left: -21.5px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translateY(-50%) scale(0.5);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-container h1::before {
+    animation: none;
+    transform: translateY(-50%);
+  }
 }
