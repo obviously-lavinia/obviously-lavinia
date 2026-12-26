@@ -215,3 +215,52 @@ img { display: block; width: 100%; height: auto; }
 main img, main video {
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12);
 }
+.page-heading {
+  width: min(100%, 74vw);
+  margin-inline: auto;
+  text-align: left;
+}
+
+.page-heading h1 {
+  font: 500 clamp(40px, 3.05vw, 75px)/1.2 var(--heading-font);
+  margin-bottom: .15em;
+}
+
+.page-heading .subtitle {
+  margin: 0;
+  font-size: .9em;
+}
+
+.heading-prefix {
+  font-family: "Courier New", monospace;
+  font-weight: 400;
+}
+@media (max-width: 767px) {
+  .page-heading {
+    width: min(100%, 88vw);
+  }
+
+  .page-heading h1 {
+    font-size: clamp(16px, 6vw, 26px);
+  }
+}
+.project-intro {
+  padding-bottom: clamp(50px, 5vw, 90px);
+}
+
+.project-intro .page-heading {
+  margin-bottom: clamp(28px, 3.5vw, 52px);
+}
+
+.project-intro .intro-copy {
+  width: min(68ch, 86%);
+  margin-inline: auto;
+  padding-top: 1.5vw;
+  border-top: none;
+}
+
+@media (max-width: 767px) {
+  .project-intro .intro-copy {
+    width: calc(100% - var(--gutter) * 2);
+  }
+}
