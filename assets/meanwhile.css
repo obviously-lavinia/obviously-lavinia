@@ -19,7 +19,11 @@
 .meanwhile-details { max-width: 1080px; margin: clamp(100px, 11vw, 180px) auto 60px; }
 .meanwhile-details h2 { text-align: center; margin-bottom: 32px; }
 .meanwhile-detail-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(36px, 4.5vw, 72px); align-items: start; }
-.meanwhile-detail-grid img { display: block; width: 100%; aspect-ratio: 1; height: auto; }
+.meanwhile-detail-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 @media (max-width: 767px) {
   .meanwhile-intro .intro-copy { width: calc(100% - var(--gutter) * 2); }
   .meanwhile-works { gap: 85px; }
@@ -34,13 +38,21 @@
 .meanwhile-detail-grid img {
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12);
 }
-.meanwhile-animation video {
+.meanwhile-animation video,
+.meanwhile-animation-grid video {
   aspect-ratio: 3 / 4;
   object-fit: contain;
   background-color: #111;
   padding: 8px;
   box-sizing: border-box;
   border-radius: 12px;
+}
+
+.meanwhile-animation-grid video {
+  display: block;
+  width: 65%;
+  height: auto;
+  margin-inline:auto;
 }
 .meanwhile-detail-grid figure {
   margin: 0;
