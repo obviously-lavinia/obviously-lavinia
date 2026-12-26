@@ -42,3 +42,11 @@
   box-sizing: border-box;
   border-radius: 12px;
 }
+.meanwhile-detail-grid figure {
+  margin: 0;
+}
+.meanwhile-detail-grid figcaption {
+  margin-top: 12px;
+  font-size: .85em;
+  text-align: center;
+}
