@@ -47,6 +47,7 @@
 }
 .meanwhile-detail-grid figcaption {
   margin-top: 12px;
-  font-size: .85em;
+  font-size: clamp(12px, .8em, 17px);
+  line-height: 1.65;
   text-align: center;
 }
