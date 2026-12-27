@@ -8,7 +8,7 @@ function draw() {
   let x = touches.length ? touches[0].x : mouseX;
   let y = touches.length ? touches[0].y : mouseY;
 
-  if (mouseIsPressed || touches.length > 0) {
+  if ((mouseIsPressed && mouseButton === LEFT) || touches.length > 0) {
     if (x < 0 || x > width || y < 0 || y > height) return;
 
     let d = 15 + 10 * sin(frameCount * 0.1);
