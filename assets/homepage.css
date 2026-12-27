@@ -22,7 +22,7 @@ body.homepage {
   font-family: "Courier New", Courier, monospace;
   font-size: 18px;
   font-weight: normal;
-  margin: 0 0 40px;
+  margin: 0 0 10px;
 }
 
 .tree-container h1 {
@@ -55,4 +55,10 @@ body.homepage {
     animation: none;
     transform: translateY(-50%);
   }
+}
+
+.tree-container .home-tagline {
+  display: block;
+  line-height: 1.6;
+  margin: 0 0 40px;
 }
