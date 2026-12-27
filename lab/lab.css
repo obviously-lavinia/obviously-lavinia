@@ -125,3 +125,157 @@ body.lab-page {
     gap: 12px;
   }
 }
+
+.lab-controls {
+  position: relative;
+}
+
+.lab-controls .lab-info {
+  position: static;
+}
+
+.lab-controls .lab-info-content {
+  top: calc(100% + 12px);
+  right: 0;
+  transform: none;
+  box-sizing: border-box;
+  width: min(260px, 85vw);
+}
+
+.lab-setting-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.lab-settings input[type="range"] {
+  width: 100%;
+  accent-color: currentColor;
+  margin: 0;
+}
+
+.lab-setting + .lab-setting {
+  margin-top: 20px;
+}
+
+.lab-range-ticks {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-size: .8em;
+  opacity: .7;
+}
+
+.lab-toggle-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.lab-toggle-label input {
+  accent-color: currentColor;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.lab-board {
+  position: relative;
+}
+
+.lab-guidelines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  stroke: #dddddd;
+  stroke-width: 1;
+}
+
+.lab-guidelines[hidden] {
+  display: none;
+}
+
+.lab-dual-range {
+  position: relative;
+  height: 28px;
+  touch-action: none;
+  cursor: ew-resize;
+  --range-start: 0%;
+  --range-end: 100%;
+}
+
+.lab-dual-range-track {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 4px;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to right,
+    #dddddd 0% var(--range-start),
+    currentColor var(--range-start) var(--range-end),
+    #dddddd var(--range-end) 100%
+  );
+}
+
+.lab-dual-range input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  pointer-events: none;
+}
+
+.lab-dual-range input::-webkit-slider-runnable-track {
+  height: 16px;
+  background: transparent;
+}
+
+.lab-dual-range input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: currentColor;
+  border: none;
+}
+
+.lab-dual-range input::-moz-range-track {
+  height: 16px;
+  background: transparent;
+}
+
+.lab-dual-range input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: currentColor;
+  border: none;
+}
+
+.lab-setting-description {
+  font-size: .8em;
+  line-height: 1.4;
+  opacity: .7;
+  margin: 0 0 10px;
+}
+
+.lab-setting-label:has(+ .lab-setting-description) {
+  margin-bottom: 4px;
+}
