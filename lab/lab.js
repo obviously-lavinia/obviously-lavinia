@@ -22,3 +22,11 @@ document.addEventListener("click", (event) => {
     }
   });
 });
+
+function bindLabAction(action, callback) {
+  const button = document.getElementById(`lab-${action}`);
+
+  if (button) {
+    button.addEventListener("click", callback);
+  }
+}

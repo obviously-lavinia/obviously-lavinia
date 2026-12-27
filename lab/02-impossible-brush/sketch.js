@@ -2,6 +2,9 @@ function setup() {
   createLabCanvas();
   background("#ffffff");
   noStroke();
+
+  bindLabAction("clear", () => background("#ffffff"));
+  bindLabAction("save", () => saveCanvas("impossible-brush", "png"));
 }
 
 function draw() {
