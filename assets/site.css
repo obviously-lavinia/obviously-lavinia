@@ -120,7 +120,10 @@ img { display: block; width: 100%; height: auto; }
 .recognition-copy { grid-column: 2 / 14; grid-row: 1; padding-top: .2em; }
 .recognition h2 { margin-bottom: 1.1em; }
 .screenings-title { margin-top: 2.65em; }
-.screenings p, .awards p { margin-bottom: 1.05em; }
+.screenings p, .awards p {
+  margin-bottom: 1.05em;
+  font-size: .80em;
+}
 .screenings-note p { font-size: .92em; margin: 1.2em 0 0; }
 
 .film-info {
@@ -255,6 +258,7 @@ main img, main video {
 .heading-prefix {
   font-family: "Courier New", monospace;
   font-weight: 400;
+  font-size: .5em;
 }
 @media (max-width: 767px) {
   .page-heading {
@@ -449,4 +453,35 @@ main img, main video {
 .site-nav a[aria-current="page"] {
   text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
+}
+
+.heading-separator {
+  font-weight: normal;
+  font-size: 1em;
+  display: inline-block;
+  transform: scaleX(0.35);
+}
+
+.heading-separator {
+  font-weight: normal;
+  font-size: 1em;
+}
+
+.page-heading:has(.heading-separator) {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.page-heading:has(.heading-separator) h1 {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+
+.page-heading:has(.heading-separator) > p,
+.page-heading:has(.heading-separator) > .lab-meta {
+  grid-column: 3;
+  min-width: 0;
 }
