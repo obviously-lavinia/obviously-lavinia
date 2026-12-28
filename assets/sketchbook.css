@@ -1,0 +1,235 @@
+/* Sketchbook uses the shared site typography, navigation, and image shadows. */
+.sketchbook-page {
+  background: #f7f4ef;
+  min-height: 100vh;
+}
+
+.sketchbook-main {
+  width: min(94%, 780px);
+  margin: 0 auto;
+  padding: clamp(24px, 3vw, 46px) 10px clamp(65px, 9vw, 130px);
+}
+
+.sketchbook-heading {
+  margin-bottom: clamp(36px, 5vw, 58px);
+}
+
+.sketchbook-heading h1 {
+  font: 500 clamp(28px, 3.05vw, 40px)/1.2 var(--heading-font);
+}
+
+.sketchbook-entry {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin-bottom: clamp(56px, 8vw, 90px);
+}
+
+.sketchbook-date {
+  display: inline-block;
+  align-self: start;
+  justify-self: start;
+  padding-top: 2px;
+  font: 400 15px/1.5 "Courier New", Courier, monospace;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.sketchbook-date:hover,
+.sketchbook-back:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.sketchbook-content {
+  min-width: 0;
+  width: min(100%, 520px);
+}
+
+.sketchbook-gallery {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  column-gap: 6px;
+  align-items: center;
+}
+
+.sketchbook-media {
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: var(--media-ratio, 1 / 1);
+}
+
+.sketchbook-media > img,
+.sketchbook-media > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sketchbook-arrow {
+  width: 32px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: #77716a;
+  padding: 0;
+  cursor: pointer;
+}
+
+.sketchbook-arrow:disabled {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sketchbook-arrow:hover {
+  color: var(--ink);
+}
+
+.sketchbook-arrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+.sketchbook-arrow--previous::before {
+  transform: rotate(225deg);
+}
+
+.sketchbook-counter {
+  font: 400 12px/1.4 "Courier New", Courier, monospace;
+  color: #68635d;
+  text-align: center;
+  margin: 9px 38px 0;
+}
+
+.sketchbook-description {
+  margin: 12px 38px 0;
+  font-size: .88em;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.sketchbook-pagination {
+  display: flex;
+  justify-content: center;
+  margin-left: 137px;
+  max-width: 520px;
+}
+
+#sketchbook-more,
+.sketchbook-back {
+  font: 400 15px/1.5 "Courier New", Courier, monospace;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+#sketchbook-more {
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.sketchbook-back {
+  display: inline-block;
+  margin-top: 16px;
+}
+
+#sketchbook-message {
+  color: #68635d;
+  font-size: .9em;
+}
+
+.sketchbook-page [hidden] {
+  display: none !important;
+}
+
+.sketchbook-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .sketchbook-main {
+    width: calc(100% - 4vw);
+    padding: 24px 6px 70px;
+  }
+
+  .sketchbook-heading {
+    margin: 0 12px 34px;
+  }
+
+  .sketchbook-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    margin-bottom: 48px;
+  }
+
+  .sketchbook-date {
+    margin-left: 36px;
+  }
+
+  .sketchbook-content {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .sketchbook-gallery {
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    gap: 4px;
+  }
+
+  .sketchbook-arrow {
+    width: 30px;
+  }
+
+  .sketchbook-counter,
+  .sketchbook-description {
+    margin-inline: 34px;
+  }
+
+  .sketchbook-pagination {
+    margin-left: 0;
+    max-width: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .sketchbook-date {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding-top: 0;
+  }
+}
+
+.sketchbook-intro .page-heading {
+  margin-bottom: 0;
+}
+
+.sketchbook-main {
+  padding-top: 0;
+}
+
+.sketchbook-back {
+  margin: 0 0 24px;
+}
+
+.sketchbook-media > img,
+.sketchbook-media > video {
+  border-radius: 3px;
+}
