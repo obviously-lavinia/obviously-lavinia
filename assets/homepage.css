@@ -34,8 +34,8 @@ body.homepage {
   position: absolute;
   left: -21.5px;
   top: 50%;
-  width: 16px;
-  height: 16px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: currentColor;
   animation: pulse 3s ease-in-out infinite;
@@ -61,4 +61,52 @@ body.homepage {
   display: block;
   line-height: 1.6;
   margin: 0 0 40px;
+}
+
+.homepage .tree > li {
+  list-style: none;
+}
+
+.homepage .tree > li::before {
+  content: none;
+}
+
+.homepage .tree > li > .tree-category {
+  position: relative;
+}
+
+.homepage .tree-category::before {
+  content: "";
+  position: absolute;
+  left: -18.5px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  animation: pulse 3s ease-in-out infinite backwards;
+}
+
+.homepage .tree > li:nth-child(1) .tree-category::before {
+  animation-delay: 0.3s;
+}
+
+.homepage .tree > li:nth-child(2) .tree-category::before {
+  animation-delay: 0.6s;
+}
+
+.homepage .tree > li:nth-child(3) .tree-category::before {
+  animation-delay: 0.9s;
+}
+
+.homepage .tree > li:nth-child(4) .tree-category::before {
+  animation-delay: 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .tree-category::before {
+    animation: none;
+    transform: translateY(-50%);
+  }
 }
