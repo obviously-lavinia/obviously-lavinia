@@ -3,6 +3,14 @@ let maxBrushSize = 25;
 let symmetry = 4;
 let showGuidelines = false;
 
+const brushColors = [
+  { name: "Purple", rgba: [155, 71, 123, 100] },
+  { name: "Red", rgba: [255, 50, 50, 100] },
+  { name: "Orange", rgba: [255, 160, 61, 100] }
+];
+
+let brushColor = brushColors[0].rgba;
+
 function setup() {
   createLabCanvas();
   background("#ffffff");
@@ -27,6 +35,10 @@ function setup() {
     maxBrushSize = max;
   });
 
+  bindLabColorSelector("brush-color", brushColors, value => {
+    brushColor = value;
+  });
+
   new ResizeObserver(updateGuidelines)
     .observe(document.getElementById("lab-board"));
 }
@@ -46,7 +58,7 @@ function draw() {
       (sin(frameCount * 0.1) + 1) / 2
     );
 
-    fill(155, 71, 123, 100);
+    fill(...brushColor);
 
     drawSymmetricCircles(x, y, d);
   }

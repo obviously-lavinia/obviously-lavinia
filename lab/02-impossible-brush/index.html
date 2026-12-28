@@ -93,7 +93,7 @@
             clear
           </button>
 
-          <details class="lab-info lab-settings">
+          <details class="lab-info lab-settings" open>
             <summary>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 6h4 M12 6h8
@@ -106,30 +106,18 @@
               settings
             </summary>
 
-            <div class="lab-info-content">
+           <div class="lab-info-content">
 
               <div class="lab-setting">
                 <div class="lab-setting-label">
-                  <label for="lab-symmetry">Symmetry</label>
-                  <output id="lab-symmetry-value">4</output>
+                  <span>Brush color</span>
                 </div>
-                <p class="lab-setting-description" id="symmetry-description">
-                  Changing symmetry clears the canvas.
-                </p>
 
-                <input type="range" id="lab-symmetry"
-                      min="2" max="16" step="2" value="4"
-                      data-ticks="all"
-                      aria-describedby="symmetry-description">
-
-                <div class="lab-range-ticks" aria-hidden="true"></div>
-              </div>
-
-              <div class="lab-setting">
-                <label class="lab-toggle-label">
-                  Show guidelines
-                  <input type="checkbox" id="lab-show-guidelines">
-                </label>
+                <div class="lab-color-selector"
+                    id="lab-brush-color"
+                    role="group"
+                    aria-label="Brush color">
+                </div>
               </div>
 
               <div class="lab-setting">
@@ -156,6 +144,30 @@
                   <span>1</span>
                   <span>100</span>
                 </div>
+              </div>
+
+              <div class="lab-setting">
+                <div class="lab-setting-label">
+                  <label for="lab-symmetry">Symmetry</label>
+                  <output id="lab-symmetry-value">4</output>
+                </div>
+                <p class="lab-setting-description" id="symmetry-description">
+                  Changing symmetry clears the canvas.
+                </p>
+
+                <input type="range" id="lab-symmetry"
+                      min="2" max="16" step="2" value="4"
+                      data-ticks="all"
+                      aria-describedby="symmetry-description">
+
+                <div class="lab-range-ticks" aria-hidden="true"></div>
+              </div>
+
+              <div class="lab-setting">
+                <label class="lab-toggle-label">
+                  Show guidelines
+                  <input type="checkbox" id="lab-show-guidelines">
+                </label>
               </div>
 
             </div>

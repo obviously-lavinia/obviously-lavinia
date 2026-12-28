@@ -279,3 +279,42 @@ body.lab-page {
 .lab-setting-label:has(+ .lab-setting-description) {
   margin-bottom: 4px;
 }
+
+.lab-color-selector {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lab-color-option {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.lab-color-option::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--swatch-color);
+}
+
+.lab-color-option[aria-pressed="true"] {
+  border-color: currentColor;
+}
+
+@media (max-width: 767px) {
+  .lab-controls {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}

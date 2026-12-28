@@ -159,9 +159,13 @@ function bindLabDualRange(name, callback) {
 
       if (a === b && value === a) return;
 
-      activeThumb = Math.abs(value - a) < Math.abs(value - b)
-        ? low
-        : high;
+      if (a === b) {
+        activeThumb = value < a ? low : high;
+      } else {
+        activeThumb = Math.abs(value - a) < Math.abs(value - b)
+          ? low
+          : high;
+      }
 
       activeThumb.focus({ preventScroll: true });
     }
@@ -196,4 +200,41 @@ function bindLabDualRange(name, callback) {
   range.addEventListener("lostpointercapture", stop);
 
   update();
+}
+
+function bindLabColorSelector(name, colors, callback) {
+  const selector = document.getElementById(`lab-${name}`);
+  if (!selector) return;
+
+  selector.replaceChildren();
+
+  const buttons = colors.map((color, index) => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "lab-color-option";
+    button.title = color.name;
+    button.setAttribute("aria-label", color.name);
+
+    button.style.setProperty(
+      "--swatch-color",
+      `rgb(${color.rgba.slice(0, 3).join(", ")})`
+    );
+
+    button.addEventListener("click", () => select(index));
+
+    selector.appendChild(button);
+
+    return button;
+  });
+
+  function select(index) {
+    buttons.forEach((button, i) => {
+      button.setAttribute("aria-pressed", i === index);
+    });
+
+    callback(colors[index].rgba);
+  }
+
+  select(0);
 }
