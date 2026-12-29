@@ -1,0 +1,53 @@
+.silent-poems-overview,
+.silent-poems-letters {
+  max-width: 1080px;
+}
+
+.silent-poems-overview video,
+.silent-poems-letters video {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12);
+}
+
+.silent-poems-letters {
+  margin: 0 auto 60px;
+}
+
+.silent-poems-letters h2 {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.silent-poems-letters figure {
+  margin: 0 0 clamp(36px, 4.5vw, 72px);
+}
+
+.silent-poems-overview figcaption,
+.silent-poems-letters figcaption {
+  margin-top: 12px;
+  font-size: clamp(12px, .8em, 17px);
+  line-height: 1.65;
+  text-align: center;
+}
+
+.silent-poems-overview figure {
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .silent-poems-letters {
+    overflow: hidden;
+    margin-bottom:32px;
+  }
+
+  .silent-poems-letters video {
+    width: 180%;
+    max-width: none;
+    height: auto;
+  }
+
+  .silent-poems-letters figure:last-child {
+    margin-bottom: 0;
+  }
+}
