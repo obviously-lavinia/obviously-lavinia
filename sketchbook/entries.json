@@ -1,15 +1,14 @@
 [
   {
-    "id": "2027-01-01",
-    "date": "2027-01-01",
-    "draft": true,
-    "description": "Optional one-line description for the entire sketch.",
+    "id": "2026-12-31",
+    "date": "2026-12-31",
+    "draft": false,
     "media": [
       {
-        "src": "/assets/sketchbook/2027-01-XX/...",
+        "src": "/assets/sketchbook/2026-12-31/napkin.webp",
         "type": "image",
         "ratio": "1/1",
-        "alt": "Describe the image."
+        "alt": "A paper towel with traces of paint."
       }
     ]
   },
